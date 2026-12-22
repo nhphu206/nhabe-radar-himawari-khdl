@@ -24,7 +24,12 @@ P=src/02_tien_xu_ly/scripts
 F=src/03_du_bao/scripts
 ```
 
-Trên Mac dùng Miniforge, nếu PyTorch báo lỗi nạp hai bản `libomp.dylib`, kích hoạt môi trường Conda đã cài các thư viện trên và chạy `export DYLD_LIBRARY_PATH="$CONDA_PREFIX/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"` trong cửa sổ Terminal đó trước khi chạy Python.
+Trên Mac dùng Miniforge, nếu PyTorch báo lỗi nạp hai bản `libomp.dylib`, dùng riêng thư mục thư viện của PyTorch trong cửa sổ Terminal đang chạy đồ án. Tránh thêm toàn bộ thư mục `lib` của Conda vì có thể gây xung đột với Git.
+
+```bash
+torch_lib="$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("torch").origin).parent / "lib")')"
+export DYLD_LIBRARY_PATH="$torch_lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+```
 
 ## 2. Kiểm tra khi chưa có dữ liệu thật
 
